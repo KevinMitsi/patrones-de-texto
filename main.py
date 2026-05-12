@@ -1,5 +1,5 @@
 """Punto de entrada de la aplicacion."""
-from gui import AppPrincipal
+from gui.app import AppPrincipal
 
 
 def main() -> None:
