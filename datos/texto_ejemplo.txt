@@ -1,0 +1,23 @@
+Este texto de ejemplo simula un informe corto con datos variados para probar el motor.
+En un primer parrafo se describe una reunion de trabajo, con notas breves y algunos
+valores reales. El contacto principal fue ana.duque@dominio.co y un alterno fue
+miguel+tag@ejemplo.com. Tambien aparecio un correo mal formado: correo@@malo.com.
+Para coordinar la visita se registraron telefonos como 3001234567, +57 315 123 4567
+y 57-300-555-7788. Se dejo constancia de una fecha ISO 2024-12-31 y otra con
+formato corto 12/05/2023. En el reporte se incluyo la URL https://www.ejemplo.com/ruta?x=1
+y el sitio principal http://sitio.co para consulta publica.
+
+En el segundo parrafo se agregan mas datos de control. La cedula 1234567890 se marco
+como valida y la cedula 987654321 tambien se registro en el sistema. El vehiculo de
+servicio tenia placa ABC123 y se reporto la IP 192.168.0.45 en el registro de red.
+El resto del texto solo agrega palabras para alcanzar un cuerpo de prueba suficiente.
+Se mencionan tareas, horarios y recordatorios, con frases simples y sin tildes, para
+mantener el ejemplo claro. La idea es que el motor encuentre patrones en diferentes
+posiciones y con distintos separadores. Se recomienda editar este archivo y anadir
+nuevos datos cuando se requiera ampliar la validacion.
+
+Finalmente, este texto incluye palabras de relleno para completar el volumen requerido.
+Se describen actividades del dia, una lista de eventos, notas sobre entregas, tiempos de
+respuesta, calidad y revision. No hay mas datos sensibles, solo texto descriptivo con
+oraciones cortas y repetitivas para simular un documento real. Fin del ejemplo.
+
