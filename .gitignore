@@ -1,1 +1,7 @@
 .venv
+__pycache__/
+*.pyc
+api_output.log
+api_error.log
+ui_react/dist/
+ui_react/node_modules/
