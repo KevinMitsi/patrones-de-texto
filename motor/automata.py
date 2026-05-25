@@ -99,16 +99,17 @@ def ejecutar_nfa(nfa: NFA, cadena: str) -> bool:
 
 
 def encontrar_coincidencia(nfa: NFA, cadena: str, inicio: int) -> Tuple[int, int] | None:
-    """Encuentra la primera coincidencia desde un indice dado."""
+    """Encuentra la coincidencia mas larga desde un indice dado (greedy)."""
     estados = epsilon_closure([nfa.inicio], cadena, inicio)
-    if any(estado.es_final for estado in estados):
-        return (inicio, inicio)
+    ultimo_final = inicio if any(estado.es_final for estado in estados) else None
     for i in range(inicio, len(cadena)):
         estados = mover(estados, cadena[i])
         if not estados:
-            return None
+            break
         estados = epsilon_closure(estados, cadena, i + 1)
         if any(estado.es_final for estado in estados):
-            return (inicio, i + 1)
+            ultimo_final = i + 1
+    if ultimo_final is not None:
+        return (inicio, ultimo_final)
     return None
 

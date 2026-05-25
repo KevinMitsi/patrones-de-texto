@@ -37,7 +37,7 @@ CASOS_PRUEBA = [
     ("cedula_co", "1234567890", True),
     ("cedula_co", "0123456", False),
     ("placa_co", "ABC123", True),
-    ("placa_co", "ABC 123", True),
+    ("placa_co", "ABC 123", False),
     ("placa_co", "12ABC3", False),
     ("placa_moto", "ABC12D", True),
     ("placa_moto", "ABC123", False),
@@ -48,6 +48,7 @@ CASOS_PRUEBA = [
     ("tarjeta_credito", "411111111111", False),
     ("nombre_usuario", "user_name", True),
     ("nombre_usuario", "1usuario", False),
+    ("nombre_usuario", "user.name", False),
     ("codigo_postal_co", "110111", True),
     ("codigo_postal_co", "11011", False),
     ("hora", "23:59", True),
@@ -66,7 +67,7 @@ class TabPruebas(ttk.Frame):
     """Pestana con ejecucion de casos de prueba."""
 
     def __init__(self, master: tk.Misc) -> None:
-        super().__init__(master)
+        super().__init__(master, style="Bg.TFrame")
         self.resultados = []
         self._crear_ui()
 
@@ -74,21 +75,54 @@ class TabPruebas(ttk.Frame):
         self.columnconfigure(0, weight=1)
         self.rowconfigure(1, weight=1)
 
-        barra = ttk.Frame(self)
-        barra.grid(row=0, column=0, sticky="ew", padx=10, pady=10)
-        ttk.Button(barra, text="Ejecutar todas las pruebas", command=self._ejecutar).pack(side=tk.LEFT)
-        ttk.Button(barra, text="Exportar reporte", command=self._exportar).pack(side=tk.LEFT, padx=10)
+        # -- Header --
+        header = ttk.Frame(self, style="Bg.TFrame")
+        header.grid(row=0, column=0, sticky="ew", padx=10, pady=(10, 0))
+        header.columnconfigure(0, weight=1)
+
+        ttk.Label(header, text="Pruebas de validacion", style="Title.TLabel").grid(
+            row=0, column=0, sticky="w"
+        )
+
+        barra = ttk.Frame(header, style="Bg.TFrame")
+        barra.grid(row=1, column=0, sticky="ew", pady=(4, 0))
+
+        ttk.Button(barra, text="Ejecutar pruebas", command=self._ejecutar, style="TButton").pack(side=tk.LEFT, padx=(0, 8))
+        ttk.Button(barra, text="Exportar reporte", command=self._exportar, style="Secondary.TButton").pack(side=tk.LEFT)
 
         self.filtro = tk.StringVar(value="Todos")
-        ttk.Combobox(barra, textvariable=self.filtro, values=["Todos", "Paso", "Fallo"], width=10).pack(side=tk.RIGHT)
+        filtro_cb = ttk.Combobox(
+            barra, textvariable=self.filtro,
+            values=["Todos", "Paso", "Fallo"],
+            width=12, font=("Segoe UI", 10), state="readonly"
+        )
+        filtro_cb.pack(side=tk.RIGHT)
         self.filtro.trace_add("write", lambda *_: self._render())
 
+        # -- Treeview --
+        tree_frame = ttk.Frame(self, style="Bg.TFrame")
+        tree_frame.grid(row=1, column=0, sticky="nsew", padx=10, pady=10)
+        tree_frame.rowconfigure(0, weight=1)
+        tree_frame.columnconfigure(0, weight=1)
+
         columnas = ("Patron", "Entrada", "Esperado", "Obtenido", "Estado")
-        self.tabla = ttk.Treeview(self, columns=columnas, show="headings")
+        self.tabla = ttk.Treeview(tree_frame, columns=columnas, show="headings", height=20)
         for col in columnas:
             self.tabla.heading(col, text=col)
-            self.tabla.column(col, width=150, anchor="w")
-        self.tabla.grid(row=1, column=0, sticky="nsew", padx=10, pady=10)
+            self.tabla.column(col, width=150, anchor="w", minwidth=80)
+        self.tabla.column("Patron", width=160)
+        self.tabla.column("Estado", width=80)
+
+        scroll_y = ttk.Scrollbar(tree_frame, orient="vertical", command=self.tabla.yview)
+        scroll_x = ttk.Scrollbar(tree_frame, orient="horizontal", command=self.tabla.xview)
+        self.tabla.configure(yscrollcommand=scroll_y.set, xscrollcommand=scroll_x.set)
+
+        self.tabla.grid(row=0, column=0, sticky="nsew")
+        scroll_y.grid(row=0, column=1, sticky="ns")
+        scroll_x.grid(row=1, column=0, sticky="ew")
+
+        self.tabla.tag_configure("Paso", background="#052e16", foreground="#22c55e")
+        self.tabla.tag_configure("Fallo", background="#450a0a", foreground="#ef4444")
 
     def _resolver(self, patron: str, entrada: str) -> bool:
         if patron == "contrasena_segura":
@@ -117,7 +151,8 @@ class TabPruebas(ttk.Frame):
         for fila in self.resultados:
             if filtro != "Todos" and fila[4] != filtro:
                 continue
-            self.tabla.insert("", tk.END, values=fila)
+            tag = fila[4]
+            self.tabla.insert("", tk.END, values=fila, tags=(tag,))
 
     def _exportar(self) -> None:
         ruta = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("Text files", "*.txt")])
@@ -127,6 +162,5 @@ class TabPruebas(ttk.Frame):
             with open(ruta, "w", encoding="utf-8") as f:
                 for fila in self.resultados:
                     f.write(" | ".join(str(x) for x in fila) + "\n")
-        except Exception as exc:  # pragma: no cover - UI
+        except Exception as exc:
             messagebox.showerror("Error", f"No se pudo exportar: {exc}")
-

@@ -160,7 +160,12 @@ def leer_clase(patron: str, i: int) -> Tuple[Token, int]:
     prev: str | None = None
     while j < len(patron):
         ch = patron[j]
-        if ch == "]" and prev is not None:
+        if ch == "]":
+            if prev is None and not conjunto:
+                conjunto.add("]")
+                prev = "]"
+                j += 1
+                continue
             return Token(TOKEN_CLASS, (conjunto, negado)), j + 1
         if ch == "\\":
             if j + 1 >= len(patron):

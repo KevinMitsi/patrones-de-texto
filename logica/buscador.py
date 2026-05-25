@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from logica.validador import validar_contrasena
 from motor.regex_engine import findall_con_posicion
 from patrones.definiciones import PATRONES
 
@@ -12,6 +13,15 @@ def buscar_en_texto(texto: str, patrones_seleccionados: List[str]) -> Dict[str, 
     """Busca patrones predefinidos en el texto y retorna coincidencias."""
     resultados: Dict[str, List[Tuple[str, int, int]]] = {}
     for nombre in patrones_seleccionados:
+        if nombre == "contrasena_segura":
+            coincidencias = []
+            for i, palabra in enumerate(texto.split()):
+                if validar_contrasena(palabra):
+                    inicio = texto.find(palabra)
+                    fin = inicio + len(palabra)
+                    coincidencias.append((palabra, inicio, fin))
+            resultados[nombre] = coincidencias
+            continue
         patron = PATRONES.get(nombre)
         if patron is None:
             continue
