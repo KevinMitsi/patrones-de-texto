@@ -1,0 +1,32 @@
+Notas variadas del equipo
+
+Intentos de login:
+- usuario: Admin_01, contrasena: MiClave#1
+- usuario: user_name, contrasena: clave123 (malo)
+- usuario: soporte_2026, contrasena: Soporte#2026
+- usuario: devMaster, contrasena: Dev#1 (malo por longitud)
+
+Contactos del evento:
+correo: equipo@evento.org
+correo: info@evento.co
+correo: correo@@evento.com (malo)
+
+Ubicaciones:
+Direccion IP local: 192.168.1.50
+Direccion IP backup: 10.10.10.10
+
+Fechas y horas:
+2024-12-31
+1/2/2024
+31.12.2024
+Hora inicio: 7:30 am
+Hora cierre: 18:05
+
+Hashtags y menciones:
+#evento2026 #TLF #equipo_dev
+@usuario99 @equipo_tlf @9usuario (malo)
+
+URLs de recursos:
+https://docs.empresa.com/manual.pdf
+http://intranet.local/recursos
+ftp://archivo.txt (malo)

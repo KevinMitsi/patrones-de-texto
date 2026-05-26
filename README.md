@@ -111,6 +111,37 @@ Archivos clave:
 
 ## Catalogo de REGEXP
 
+### Lista de REGEXP base
+Todas las regex base viven en `patrones/definiciones.py` y se muestran en la UI.
+
+| Nombre | Regex | Que valida |
+|---|---|---|
+| correo | `[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}` | Correos electronicos basicos con dominio y TLD. |
+| telefono_co | `(\+57|57)?[ \-]?3[0-9]{2}[ \-]?[0-9]{3}[ \-]?[0-9]{4}` | Celulares de Colombia con o sin prefijo. |
+| telefono_fijo | `\(?\d{1,3}\)?[ \-]?\d{6,8}` | Telefonos fijos con prefijo opcional. |
+| fecha_iso | `\d{4}-\d{2}-\d{2}` | Fechas tipo YYYY-MM-DD. |
+| fecha_slash | `\d{1,2}/\d{1,2}/\d{2,4}` | Fechas con slash (D/M/YYYY o variantes). |
+| fecha_punto | `\d{1,2}\.\d{1,2}\.\d{4}` | Fechas con punto DD.MM.YYYY. |
+| url | `https?://[a-zA-Z0-9.\-/_~:?&=#%@!$'()*,;+]+` | URLs HTTP/HTTPS con ruta y query. |
+| cedula_co | `\b[1-9]\d{6,9}\b` | Cedulas colombianas (7 a 10 digitos, sin 0 inicial). |
+| placa_co | `\b[A-Z]{3}\d{3}\b` | Placas de carro colombianas tipo ABC123. |
+| placa_moto | `[A-Z]{3}[ \-]?\d{2}[A-Z]` | Placas de moto tipo ABC12D. |
+| ip | `\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}` | Direcciones IPv4 basicas. |
+| tarjeta_credito | `\d{4}[ \-]?\d{4}[ \-]?\d{4}[ \-]?\d{4}` | Tarjetas de credito en bloques de 4. |
+| contrasena_segura | `.{8,}` | Longitud minima de 8 caracteres. |
+| nombre_usuario | `\b[a-zA-Z][a-zA-Z0-9_]{2,29}\b` | Usuario: inicia con letra, 3 a 30 chars. |
+| codigo_postal_co | `\d{6}` | Codigo postal colombiano de 6 digitos. |
+| hora | `\d{1,2}:\d{2}(:\d{2})?( ?[AaPp][Mm])?` | Hora 24h o 12h con AM/PM opcional. |
+| hashtag | `#[a-zA-Z_][a-zA-Z0-9_]+` | Hashtag con letra o _ al inicio. |
+| mencion | `@[a-zA-Z][a-zA-Z0-9_.]{1,29}` | Mencion tipo @usuario, 2 a 30 chars. |
+
+### Regex usadas en validacion de formulario
+Además de las anteriores, el formulario usa esta regex propia:
+
+| Campo | Regex | Que valida |
+|---|---|---|
+| nombre_completo | `[A-ZÁÉÍÓÚÑa-záéíóúñ]{2,}( [A-ZÁÉÍÓÚÑa-záéíóúñ]{2,})+` | Nombre y apellido con letras y espacios. |
+
 ### Patrones predefinidos
 Se encuentran en `patrones/definiciones.py`:
 
@@ -150,7 +181,14 @@ DESCRIPCION_PATRONES["nuevo_patron"] = "Descripcion corta"
 Con esto aparece en:
 - Buscador de patrones.
 - Casos de prueba (si lo agregas a la lista).
-- Pestaana de automatas.
+- Pestana de automatas.
+
+### 1) Agregarla desde la interfaz
+En la pestana "Busqueda en texto" puedes escribir una regex en el campo de texto
+"Patron personalizado" y presionar "+ Agregar patron".
+
+- La regex se usa solo en esa ejecucion (no se guarda en archivos).
+- Aparece en la lista de patrones con el nombre `personalizado_X`.
 
 ### 2) Agregar validacion de formulario (opcional)
 Editar `logica/validador.py` en `VALIDACIONES_FORMULARIO`:
@@ -198,7 +236,7 @@ No se usa lookahead; se realizan varias `search()` independientes.
 4. Se construye el NFA con `construir_nfa_desde_postfijo`.
 5. Se simula con `ejecutar_nfa` y `encontrar_coincidencia`.
 
-La pestaana de automatas lista estados y transiciones usando `listar_estados`.
+La pestana de automatas lista estados y transiciones usando `listar_estados`.
 
 ## Como se cargan las pruebas
 
@@ -211,4 +249,3 @@ La pestaana de automatas lista estados y transiciones usando `listar_estados`.
 
 - No usa `re` ni librerias externas.
 - Lookahead/lookbehind no soportado.
-

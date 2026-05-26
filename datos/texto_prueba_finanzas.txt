@@ -1,0 +1,41 @@
+Informe financiero trimestral
+
+Pagos recibidos:
+- Factura A-1001 pagada con tarjeta 4111 1111 1111 1111
+- Factura B-2002 pagada con tarjeta 4012-8888-8888-1881
+- Factura C-3003 pagada con tarjeta 411111111111 (malo)
+
+Clientes:
+Nombre: Maria Perez
+Correo: maria.perez@empresa.com
+Correo: facturacion@empresa.co
+Correo: facturacion@@empresa.com (malo)
+
+Datos de contacto:
+Celular: 3001234567
+Celular: +573151234567
+Fijo: (1)2345678
+Fijo: 1-234567
+
+Documentos:
+Cedula: 1234567890
+Cedula: 987654321
+Cedula: 0123456 (malo)
+
+Placas de vehiculos en servicio:
+Carros: ABC123, QAZ456, 12ABC3 (malo)
+Motos: ABC12D, RTY98U
+
+Fechas de pago:
+2025-01-15
+15/01/2025
+31.12.2024
+
+Codigos postales:
+110111
+999999
+11011 (malo)
+
+URLs de facturacion:
+https://pagos.empresa.com/factura?id=1001
+http://facturas.empresa.co/descarga/1002

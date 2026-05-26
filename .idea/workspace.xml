@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="6a31c11b-ae77-4fae-bf07-623e4b7ca9ae" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/tab_automatas.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/tab_automatas.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -188,7 +190,7 @@
       <workItem from="1778961361793" duration="252000" />
       <workItem from="1778961629591" duration="65000" />
       <workItem from="1779745018333" duration="10707000" />
-      <workItem from="1779820420437" duration="446000" />
+      <workItem from="1779820420437" duration="4109000" />
     </task>
     <servers />
   </component>

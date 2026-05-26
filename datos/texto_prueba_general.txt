@@ -1,0 +1,41 @@
+Registro diario de operaciones
+Fecha: 2024-12-31
+Hora inicio: 08:15 am
+Supervisor: Carlos Gomez
+
+Resumen:
+Durante la manana se recibieron 3 solicitudes desde https://www.ejemplo.com/ventas?utm=correo
+y otras 2 desde http://dominio.com/ruta?x=1. Se procesaron facturas con tarjeta
+4111 1111 1111 1111 y 5500-0000-0000-0004. Se detectaron IPs 192.168.1.1,
+10.0.0.25 y 999.999.999.999 (esta ultima es invalida en la practica).
+
+Contactos:
+- correo: usuario@empresa.com
+- correo: nombre.apellido+tag@dominio.co
+- correo: correo@@dominio.com (malo)
+- telefono: +57 300 123 4567
+- telefono: 3001234567
+- telefono: 123456 (malo)
+- fijo: (1)2345678
+- fijo: 1-234567
+- fijo: (12)12345 (malo)
+
+Fechas adicionales:
+Fecha ISO: 2025-01-15
+Fecha slash: 1/2/2024 y 12/31/24
+Fecha punto: 31.12.2024
+Fecha mala: 2024/12/31
+
+Placas:
+ABC123, XYZ999, ABC 123 (malo), 12ABC3 (malo)
+Placas moto: ABC12D, QWE45Z
+
+Usuarios y menciones:
+Usuarios: user_name, Admin_01, 1usuario (malo)
+Menciones: @usuario99, @9usuario (malo)
+Hashtags: #hola_mundo, #TLF2026
+
+Codigo postal: 110111 y 11011 (malo)
+Cedulas: 1234567890, 0123456 (malo)
+
+Hora final: 17:45
