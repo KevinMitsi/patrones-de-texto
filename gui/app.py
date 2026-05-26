@@ -7,6 +7,7 @@ from tkinter import ttk
 from .tab_buscador import TabBuscador
 from .tab_formulario import TabFormulario
 from .tab_pruebas import TabPruebas
+from .tab_automatas import TabAutomatas
 from .theme import ACCENT, ACCENT_HOVER, BG_INPUT, BG_PRIMARY, BG_SURFACE, BORDER, ERROR, FUENTE, SUCCESS, TEXT_MUTED, TEXT_PRIMARY
 
 
@@ -82,8 +83,10 @@ class AppPrincipal(tk.Tk):
         tab_buscador = TabBuscador(notebook)
         tab_formulario = TabFormulario(notebook)
         tab_pruebas = TabPruebas(notebook)
+        tab_automatas = TabAutomatas(notebook)
 
         notebook.add(tab_buscador, text="Busqueda en texto")
         notebook.add(tab_formulario, text="Formulario interactivo")
         notebook.add(tab_pruebas, text="Casos de prueba")
+        notebook.add(tab_automatas, text="Automatas")
 

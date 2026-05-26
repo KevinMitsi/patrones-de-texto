@@ -5,19 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6a31c11b-ae77-4fae-bf07-623e4b7ca9ae" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/PythonProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/PythonProject.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/tab_buscador.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/tab_buscador.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/tab_formulario.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/tab_formulario.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/tab_pruebas.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/tab_pruebas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logica/buscador.py" beforeDir="false" afterPath="$PROJECT_DIR$/logica/buscador.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/motor/automata.py" beforeDir="false" afterPath="$PROJECT_DIR$/motor/automata.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/motor/regex_parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/motor/regex_parser.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/patrones/definiciones.py" beforeDir="false" afterPath="$PROJECT_DIR$/patrones/definiciones.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/proyecto_patrones/motor/regex_parser.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/proyecto_patrones/tests_engine.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/tab_automatas.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/tab_automatas.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -199,7 +189,8 @@
       <workItem from="1778817978753" duration="11000" />
       <workItem from="1778961361793" duration="252000" />
       <workItem from="1778961629591" duration="65000" />
-      <workItem from="1779745018333" duration="7036000" />
+      <workItem from="1779745018333" duration="10707000" />
+      <workItem from="1779820420437" duration="4109000" />
     </task>
     <servers />
   </component>

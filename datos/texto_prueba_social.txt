@@ -1,0 +1,38 @@
+Reporte de actividad en redes
+
+Publicaciones destacadas:
+1) "Hoy lanzamos la version 2.0.1" #lanzamiento #producto
+2) "Gracias por el apoyo" #comunidad #TLF2026
+3) "Visita https://www.misitio.co/blog/nota?ref=redes" #blog
+
+Menciones y usuarios:
+@ana_dev compartio el link con @equipo_tlf y @usuario99.
+Se detecto @9usuario (malo) y @usuario-1 (malo).
+
+Usuarios registrados:
+user_name
+devMaster
+1usuario (malo)
+soporte_2026
+
+Horarios de publicaciones:
+09:05 am
+9:05 pm
+23:59
+99:99 (malo)
+
+Fechas de publicaciones:
+2024-12-31
+2023-13-01 (malo)
+1/2/2024
+31.12.2024
+
+Correos de contacto:
+soporte@empresa.com
+prensa@medio.co
+@correo (malo)
+
+Direcciones IP registradas:
+172.16.0.1
+10.1.2.3
+256.256.256.256 (malo en la practica)
